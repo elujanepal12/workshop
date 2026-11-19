@@ -13,4 +13,8 @@ class Student extends Model
         'address',
         'date_of_birth',
     ];
+
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
 }
