@@ -1,59 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
 
+@extends('layouts.app')
+
+@section('title', 'Edit Student')
+
+@section('content')
 <h1>Edit Student</h1>
 
-<form action="/students/{{ $student->id }}" method="POST">
-
-    @csrf
+<form action="{{ route('students.update', $student) }}" method="POST">
     @method('PUT')
-
-    <div>
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ $student->name }}">
-    </div>
-
-    <br>
-
-    <div>
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ $student->email }}">
-    </div>
-
-    <br>
-
-    <div>
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ $student->phone }}">
-    </div>
-
-    <br>
-
-    <div>
-        <label>Address:</label>
-        <textarea name="address">{{ $student->address }}</textarea>
-    </div>
-
-    <br>
-
-    <div>
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ $student->date_of_birth }}">
-    </div>
-
-    <br>
-
-    <button type="submit">Update Student</button>
-
+    @include('student._form')
 </form>
 
-<br>
-
-<a href="/students/{{ $student->id }}">Cancel</a>
-
-</body>
-</html>
+<a href="{{ route('students.index') }}">Back</a>
+@endsection
